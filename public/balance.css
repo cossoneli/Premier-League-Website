@@ -1,0 +1,53 @@
+body {
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+}
+
+.page-heading {
+    font-weight: normal;
+    margin-left: 30px;
+}
+
+.charts {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 40%;
+    width: 90%;
+    margin: 0px auto;
+    border-bottom: 1px solid black;
+}
+
+.data-headings {
+    display: flex;
+    width: 90%;
+    justify-content: space-around;
+    font-size: 20px;
+    margin: 0px auto;
+}
+
+.table-heading {
+    width: 15%;
+    text-align: center;
+}
+
+.table {
+    display: flex;
+    width: 90%;
+    height: 80%;
+    margin: 20px auto;
+    border: 1px solid black;
+}
+
+.table-row {
+    display: flex;
+    width: 100%;
+    height: 5%;
+    justify-content: space-around;
+    border-bottom: 1px solid black;
+}
+
+.category {
+    width: 15%;
+    text-align: center;
+}
