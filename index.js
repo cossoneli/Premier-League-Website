@@ -3,10 +3,28 @@ const app = express();
 const path = require('path');
 const PORT = 3000;
 
-app.use(express.static(path.join(__dirname, 'public')));
+const mongoose = require('mongoose');
 
-app.get('/balance', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'balance.html'));
+const Transaction = require('./models/transaction');
+
+
+mongoose.connect('mongodb://127.0.0.1:27017/transactions')
+    .then(() => {
+        console.log("Mongo CONNECTION");
+    })
+    .catch(err => {
+        console.log("Mongo Error");
+     })
+
+// MIDDLEWARE
+
+app.set('views', path.join(__dirname, 'views'));
+app.set('view engine', 'ejs');
+app.use(express.static(path.join(__dirname, 'views')));
+
+app.get('/transactions', async (req, res) => {
+    const transactions = await Transaction.find({});
+    res.render('transactions/index', { transactions })
 })
 
 app.get('/expense-entry', (req, res) => {

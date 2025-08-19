@@ -1,6 +1,17 @@
+:root {
+    --background-color: #383D3B;
+    --text-color: #F7EBE8;
+    --negative-color: #EC0B43;
+    --positive-color: #D6FFB7;
+    --accent-color: #779FA1;
+}
+
+
 body {
     font-family: 'Inter', sans-serif;
     height: 100vh;
+    background-color: var(--background-color);
+    color: var(--text-color);
 }
 
 .page-heading {
@@ -16,7 +27,7 @@ body {
     padding: 5px;
     justify-content: space-around;
     align-items: center;
-    border: 1px solid black;
+    border: 1px solid var(--accent-color);
 }
 
 .expense-log-heading {
@@ -29,5 +40,5 @@ body {
     width: 80%;
     height: 500px;
     margin: 30px auto;
-    border: 1px solid black;
+    border: 1px solid var(--accent-color);
 }

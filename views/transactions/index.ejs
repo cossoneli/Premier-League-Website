@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Log</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="transactions.css">
+</head>
+<body>
+
+    <h1 class="page-heading">All Transactions</h1>
+
+    <div class="transaction-row">
+        <span class="transaction-value">Price</span>
+        <span class="transaction-value">Category</span>
+        <span class="transaction-value">Description</span>
+    </div>
+
+    <% for (let transaction of transactions) { %>
+        <div class="transaction-row">
+            <span class="transaction-value"><%= transaction.price %></span>
+            <span class="transaction-value"><%= transaction.category  %></span>
+            <span class="transaction-value"><%= transaction.description %></span>
+        </div>
+    <% } %>
+    
+</body>
+</html>

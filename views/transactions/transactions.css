@@ -1,0 +1,35 @@
+:root {
+    --background-color: #383D3B;
+    --text-color: #F7EBE8;
+    --negative-color: #EC0B43;
+    --positive-color: #D6FFB7;
+    --accent-color: #779FA1;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.page-heading {
+    font-weight: normal;
+    margin-left: 30px;
+}
+
+.transaction-row {
+    display: flex;
+    width: 75%;
+    margin: 5px auto;
+    justify-content: space-around;
+    border-bottom: 1px solid var(--accent-color);
+}
+
+.transaction-row:first-of-type {
+    border-bottom: 4px solid var(--accent-color);
+}
+
+.transaction-value {
+    width: 150px;
+}
