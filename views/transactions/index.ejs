@@ -10,7 +10,7 @@
 <body>
 
     <nav class="navbar">
-        <a href="/">Expense Entry</a>
+        <a href="/transactions/expense-entry">Expense Entry</a>
         <a href="/transactions/balance">Balance & Spending</a>
         <a href="/transactions/index">Transaction Log</a>
     </nav>
@@ -22,6 +22,7 @@
         <span class="transaction-value">Price</span>
         <span class="transaction-value">Category</span>
         <span class="transaction-value">Description</span>
+        <span class="transaction-value">Date</span>
     </div>
 
     <% for (let transaction of transactions) { %>
@@ -29,8 +30,10 @@
             <span class="transaction-value"><%= transaction.price %></span>
             <span class="transaction-value"><%= transaction.category  %></span>
             <span class="transaction-value"><%= transaction.description %></span>
+            <span class="transaction-value date"><%= transaction.date %></span>
         </div>
     <% } %>
     
+    <script src="scripts/expense-entry.js"></script>
 </body>
 </html>

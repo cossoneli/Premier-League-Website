@@ -10,7 +10,7 @@
 <body>
 
     <nav class="navbar">
-        <a href="/">Expense Entry</a>
+        <a href="/transactions/expense-entry">Expense Entry</a>
         <a href="/transactions/balance">Balance & Spending</a>
         <a href="/transactions/index">Transaction Log</a>
     </nav>
@@ -35,10 +35,10 @@
     <div class="table">
         <div class="table-row">
             <div class="month category">
-                Febuary
+                Feb
             </div>
             <div class="income category">
-                + $2200
+                + $747
             </div>
             <div class="housing category">
                 - $397
@@ -47,13 +47,13 @@
                 - $82
             </div>
             <div class="food category">
-                - $167
+                <%= incomeTransactions[0].price %>
             </div>
             <div class="entertainment category">
                 - $233
             </div>
         </div> 
     </div>
-    
+
 </body>
 </html>
