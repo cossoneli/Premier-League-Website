@@ -18,13 +18,18 @@ mongoose.connect('mongodb://127.0.0.1:27017/transactions')
 
 // MIDDLEWARE
 
-app.set('views', path.join(__dirname, 'views'));
+app.set(express.static(path.join(__dirname, 'views')));
 app.set('view engine', 'ejs');
 app.use(express.static(path.join(__dirname, 'views')));
 
-app.get('/transactions', async (req, res) => {
+app.get('/transactions/index', async (req, res) => {
     const transactions = await Transaction.find({});
     res.render('transactions/index', { transactions })
+})
+
+app.get('/transactions/balance', async (req, res) => {
+    const transactions = await Transaction.find({});
+    res.render('transactions/balance', { transactions });
 })
 
 app.get('/expense-entry', (req, res) => {
