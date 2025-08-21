@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Balance</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/transactions/balance.css">
+    <link rel="stylesheet" href="/balance.css">
 </head>
 <body>
 
@@ -38,20 +38,50 @@
             <div class="month category">
                 Feb
             </div>
+            <% 
+            let incomeTotal = 0;
+            for (let transaction of incomeTransactions) { 
+                incomeTotal += Number(transaction.price); 
+            } 
+            %>
             <div class="income category">
-                + $747
+                <%= incomeTotal %>
             </div>
+            <% 
+            let housingTotal = 0;
+            for (let transaction of housingTransactions) { 
+                housingTotal += Number(transaction.price); 
+            } 
+            %>
             <div class="housing category">
-                - $397
+                <%= housingTotal %>
             </div>
+            <% 
+            let transportationTotal = 0;
+            for (let transaction of transportationTransactions) { 
+                transportationTotal += Number(transaction.price); 
+            } 
+            %>
             <div class="transportation category">
-                - $82
+                <%= transportationTotal  %>
             </div>
+            <% 
+            let foodTotal = 0;
+            for (let transaction of foodTransactions) { 
+                foodTotal += Number(transaction.price); 
+            } 
+            %>
             <div class="food category">
-                <%= incomeTransactions[0].price %>
+                <%= foodTotal  %>
             </div>
+            <% 
+            let entertainmentTotal = 0;
+            for (let transaction of entertainmentTransactions) { 
+                entertainmentTotal += Number(transaction.price); 
+            } 
+            %>
             <div class="entertainment category">
-                - $233
+                <%= entertainmentTotal  %>
             </div>
         </div> 
     </div>

@@ -1,0 +1,85 @@
+:root {
+    --background-color: #F7EBE8;
+    --text-color: #383D3B;
+    --negative-color: #EC0B43;
+    --positive-color: #D6FFB7;
+    --accent-color: #779FA1;
+}
+
+.remove-this-button {
+    color: transparent;
+    padding-left: 10px;
+    padding-right: 10px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+    text-decoration: underline;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.navbar {
+    display: flex;
+    width: 100%;
+    height: 30px;
+    justify-content: space-around;
+    box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
+    -webkit-box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
+    -moz-box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
+}
+
+.page-heading {
+    font-weight: normal;
+    margin-left: 30px;
+}
+
+.transactions-table {
+    border: 1px solid var(--accent-color);
+    width: 70%;
+    margin: 0px auto;
+    border-bottom: none;
+    border-radius: 10px;
+}
+
+.transaction-row {
+    display: flex;
+    width: 100%;
+    height: 30px;
+    margin: 5px auto;
+    justify-content: space-around;
+    align-items: center;
+    border-bottom: 1px solid var(--accent-color);
+}
+
+.transaction-row:first-of-type {
+    border-bottom: 4px solid var(--accent-color);
+}
+
+.transaction-value {
+    width: 150px;
+}
+
+.edit-button {
+    background-color: var(--positive-color);
+    padding-left: 10px;
+    padding-right: 10px;
+    border: 1px solid black;
+    border-radius: 5px;
+}
+
+.delete-button {
+    background-color: var(--negative-color);
+    padding-left: 10px;
+    padding-right: 10px;
+    border: 1px solid black;
+    border-radius: 5px;
+}

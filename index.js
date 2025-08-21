@@ -18,6 +18,7 @@ mongoose.connect('mongodb://127.0.0.1:27017/transactions')
 // -----------------------------------------------------------MIDDLEWARE-----------------------------------------------------------
 
 app.set('views', path.join(__dirname, 'views'));
+app.use(express.static(path.join(__dirname, 'public')));
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true })); // parses form data
 
@@ -34,7 +35,12 @@ app.get('/log', async (req, res) => {
 
 app.get('/balance', async (req, res) => {
     const incomeTransactions = await Transaction.find({category: "income"});
-    res.render('balance', { incomeTransactions });
+    const housingTransactions = await Transaction.find({category: "housing"});
+    const transportationTransactions = await Transaction.find({category: "transport"});
+    const foodTransactions = await Transaction.find({category: "food"});
+    const entertainmentTransactions = await Transaction.find({category: "entertainment"});
+
+    res.render('balance', { incomeTransactions, housingTransactions, transportationTransactions, foodTransactions, entertainmentTransactions });
 })
 
 app.get('/expense-entry', async (req, res) => {
@@ -44,10 +50,17 @@ app.get('/expense-entry', async (req, res) => {
 
 app.post('/expense-entry', async (req, res) => {
     const { price, category, date, description } = req.body;
-    const newTransaction = new Transaction ({price, category, date, description});    
+    const newTransaction = new Transaction ({price, category, date, description});
+    
+    // calls a mongoose instance method to set it as an expense (negative)
+    if (category === "housing" || category === "transport" || category === "food" || category === "entertainment") {
+        newTransaction.setSpendingNegative();
+    }  
+
     await newTransaction.save();
-    res.redirect('index');
+    res.redirect('log');
 })
+
 
 app.get('/', async (req, res) => {
     const transactions = await Transaction.find({});

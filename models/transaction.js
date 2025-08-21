@@ -16,6 +16,10 @@ const transactionSchema = new mongoose.Schema({
     }
 });
 
+transactionSchema.methods.setSpendingNegative = function() {
+    this.price = -this.price;
+}
+
 const transaction = mongoose.model('Transaction', transactionSchema);
 
 module.exports = transaction;

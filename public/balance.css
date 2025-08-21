@@ -1,6 +1,6 @@
 :root {
-    --background-color: #383D3B;
-    --text-color: #F7EBE8;
+    --background-color: #F7EBE8;
+    --text-color: #383D3B;
     --negative-color: #EC0B43;
     --positive-color: #D6FFB7;
     --accent-color: #779FA1;
@@ -34,18 +34,46 @@ body {
     margin-left: 30px;
 }
 
-.transaction-row {
+.charts {
     display: flex;
-    width: 75%;
-    margin: 5px auto;
+    justify-content: center;
+    align-items: center;
+    height: 40%;
+    width: 90%;
+    margin: 0px auto;
+    border-bottom: 1px solid var(--accent-color);
+}
+
+.data-headings {
+    display: flex;
+    width: 90%;
+    justify-content: space-around;
+    font-size: 20px;
+    margin: 0px auto;
+}
+
+.table-heading {
+    width: 15%;
+    text-align: center;
+}
+
+.table {
+    display: flex;
+    width: 90%;
+    height: 80%;
+    margin: 20px auto;
+    border: 1px solid var(--accent-color);
+}
+
+.table-row {
+    display: flex;
+    width: 100%;
+    height: 5%;
     justify-content: space-around;
     border-bottom: 1px solid var(--accent-color);
 }
 
-.transaction-row:first-of-type {
-    border-bottom: 4px solid var(--accent-color);
-}
-
-.transaction-value {
-    width: 150px;
+.category {
+    width: 15%;
+    text-align: center;
 }
