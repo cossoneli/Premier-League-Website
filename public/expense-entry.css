@@ -22,13 +22,17 @@ body {
 
 .navbar {
     display: flex;
-    width: 100%;
+    width: 25%;
     height: 30px;
-    justify-content: space-around;
+    margin: 0px auto;
+    justify-content: space-evenly;
+    align-items: center;
+    border: 1px solid var(--text-color);
     box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
     -webkit-box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
     -moz-box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
 }
+
 .page-heading {
     font-weight: normal;
     margin-left: 30px;
@@ -37,12 +41,23 @@ body {
 .expense-form {
     display: flex;
     width: 80%;
-    height: 30px;
+    height: 400px;
     margin: 30px auto;
     padding: 5px;
     justify-content: space-around;
     align-items: center;
     border: 1px solid var(--accent-color);
+    box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
+    -webkit-box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
+    -moz-box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
+}
+
+.expense-form input,
+.expense-form label,
+.expense-form textarea, 
+.expense-form button,
+.expense-form select {
+    height: 20px;
 }
 
 .expense-log-heading {

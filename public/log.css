@@ -29,9 +29,12 @@ body {
 
 .navbar {
     display: flex;
-    width: 100%;
+    width: 25%;
     height: 30px;
-    justify-content: space-around;
+    margin: 0px auto;
+    justify-content: space-evenly;
+    align-items: center;
+    border: 1px solid var(--text-color);
     box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
     -webkit-box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
     -moz-box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
@@ -74,6 +77,7 @@ body {
     padding-right: 10px;
     border: 1px solid black;
     border-radius: 5px;
+    cursor: pointer;
 }
 
 .delete-button {
@@ -82,4 +86,5 @@ body {
     padding-right: 10px;
     border: 1px solid black;
     border-radius: 5px;
+    cursor: pointer;
 }

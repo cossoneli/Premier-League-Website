@@ -40,6 +40,8 @@ app.get('/balance', async (req, res) => {
     const foodTransactions = await Transaction.find({category: "food"});
     const entertainmentTransactions = await Transaction.find({category: "entertainment"});
 
+    incomeTransactions[0].findMonth();
+
     res.render('balance', { incomeTransactions, housingTransactions, transportationTransactions, foodTransactions, entertainmentTransactions });
 })
 
