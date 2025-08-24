@@ -23,7 +23,7 @@
     <h1 class="page-heading">Edit Expense</h1>
 
     
-    <form action="/expense-entry" method= "POST" class="expense-form">
+    <form action="/log/<%= log._id %>?_method=PUT" method="POST" class="expense-form">
         <div class="amount">
             <label for="amount">$</label>
             <input type="number" id="price" name="price" placeholder="0.0" step="0.01" value="<%= log.price %>" required>
@@ -42,7 +42,7 @@
         
         <div class="date">
             <label for="date">Date</label>
-            <input type="date" name="date" value="<%= log.date %>"> 
+            <input type="date" name="date" value="<%= log.date %>" required> 
         </div>
         
         <div class="description">
@@ -51,7 +51,7 @@
         </div>
         
         <div class="submit">
-            <button type="submit">Add Expense</button>
+            <button type="submit">Confirm</button>
         </div>
     </form>
 </body>

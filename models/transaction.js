@@ -16,6 +16,10 @@ const transactionSchema = new mongoose.Schema({
     }
 });
 
+transactionSchema.statics.sortByDate = function() {
+    return this.find().sort({date: 1});
+}
+
 transactionSchema.methods.setSpendingNegative = function() {
     this.price = -this.price;
 }

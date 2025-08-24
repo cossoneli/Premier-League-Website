@@ -20,22 +20,22 @@
 
     <section class="transactions-table">
         <div class="transaction-row">
-            <span class="transaction-value">Price</span>
+            <span class="transaction-value">Date</span>
             <span class="transaction-value">Category</span>
             <span class="transaction-value">Description</span>
-            <span class="transaction-value">Date</span>
+            <span class="transaction-value">Price</span>
             <span class="remove-this-button">Edit</span>
             <span class="remove-this-button">Delete</span>
         </div>
 
         <% for (let transaction of transactions) { %>
             <div class="transaction-row">
-                <span class="transaction-value"><%= transaction.price %></span>
+                <span class="transaction-value date"><%= transaction.date %></span>
                 <span class="transaction-value"><%= transaction.category  %></span>
                 <span class="transaction-value"><%= transaction.description %></span>
-                <span class="transaction-value date"><%= transaction.date %></span>
+                <span class="transaction-value"><%= transaction.price %></span>
                 <a href="/log/<%= transaction._id %>"><span class="edit-button">Edit</span></a>
-                <a href=""><span class="delete-button">Delete</span></a>
+                <a href="/log/<%= transaction._id  %>?_method=DELETE" method="POST"><span class="delete-button">Delete</span></a>
             </div>
         <% } %>
     </section>

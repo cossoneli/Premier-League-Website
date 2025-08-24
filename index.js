@@ -5,7 +5,7 @@ const PORT = 3000;
 
 const mongoose = require('mongoose');
 const Transaction = require('./models/transaction');
-
+const methodOverride = require('method-override');
 
 mongoose.connect('mongodb://127.0.0.1:27017/transactions')
     .then(() => {
@@ -20,7 +20,9 @@ mongoose.connect('mongodb://127.0.0.1:27017/transactions')
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 app.set('view engine', 'ejs');
+app.use(express.json());              // parses JSON
 app.use(express.urlencoded({ extended: true })); // parses form data
+app.use(methodOverride('_method'));
 
 // --------------------------------------------------------------------------------------------------------------------------------
 
@@ -29,7 +31,8 @@ app.use(express.urlencoded({ extended: true })); // parses form data
 
 
 app.get('/log', async (req, res) => {
-    const transactions = await Transaction.find({});
+    let transactions = await Transaction.find({});
+    transactions = await Transaction.sortByDate();
     res.render('log', { transactions });
 })
 
@@ -67,6 +70,18 @@ app.post('/expense-entry', async (req, res) => {
 app.get('/log/:id', async (req, res) => {
     const log = await Transaction.findById(req.params.id);
     res.render('show', { log });
+});
+
+app.put('/log/:id', async (req, res) => {
+    const { id } = req.params;
+    await Transaction.findByIdAndUpdate(id, { ...req.body }, { new: true});
+    res.redirect("/log");
+})
+
+app.delete('/log/delete/:id', async (req, res) => {
+    const { id } = req.params;
+    await Transaction.findByIdAndDelete(id);
+    res.redirect("/log");
 })
 
 
