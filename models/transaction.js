@@ -21,7 +21,7 @@ transactionSchema.methods.setSpendingNegative = function() {
 }
 
 transactionSchema.methods.findMonth = function() {
-    console.log(this.date.toISOString().slice(5,7));
+    return this.date.toLocaleString('en-US', { month: 'short' }).toUpperCase();
 }
 
 const transaction = mongoose.model('Transaction', transactionSchema);

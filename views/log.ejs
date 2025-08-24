@@ -34,8 +34,8 @@
                 <span class="transaction-value"><%= transaction.category  %></span>
                 <span class="transaction-value"><%= transaction.description %></span>
                 <span class="transaction-value date"><%= transaction.date %></span>
-                <span class="edit-button">Edit</span>
-                <span class="delete-button">Delete</span>
+                <a href="/log/<%= transaction._id %>"><span class="edit-button">Edit</span></a>
+                <a href=""><span class="delete-button">Delete</span></a>
             </div>
         <% } %>
     </section>

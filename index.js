@@ -40,9 +40,9 @@ app.get('/balance', async (req, res) => {
     const foodTransactions = await Transaction.find({category: "food"});
     const entertainmentTransactions = await Transaction.find({category: "entertainment"});
 
-    incomeTransactions[0].findMonth();
+    const month = incomeTransactions[0].findMonth(); // Need a method to change month
 
-    res.render('balance', { incomeTransactions, housingTransactions, transportationTransactions, foodTransactions, entertainmentTransactions });
+    res.render('balance', { incomeTransactions, housingTransactions, transportationTransactions, foodTransactions, entertainmentTransactions, month });
 })
 
 app.get('/expense-entry', async (req, res) => {
@@ -51,6 +51,7 @@ app.get('/expense-entry', async (req, res) => {
 })
 
 app.post('/expense-entry', async (req, res) => {
+    const id = req.params.id;
     const { price, category, date, description } = req.body;
     const newTransaction = new Transaction ({price, category, date, description});
     
@@ -60,7 +61,12 @@ app.post('/expense-entry', async (req, res) => {
     }  
 
     await newTransaction.save();
-    res.redirect('log');
+    res.redirect("/log");
+});
+
+app.get('/log/:id', async (req, res) => {
+    const log = await Transaction.findById(req.params.id);
+    res.render('show', { log });
 })
 
 

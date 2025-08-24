@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show</title>
+    <link rel="stylesheet" href="/expense-entry.css">
+
+</head>
+<body>
+
+    <!-- <span>Price : <%= log.price  %></span>
+    <span>Category: <%= log.category  %></span>
+    <span>Date: <%= log.date  %></span>
+    <span>Description: <%= log.description %></span> -->
+    
+    <nav class="navbar">
+        <a href="/expense-entry">Entry</a>
+        <a href="/balance">Balances</a>
+        <a href="/log">Logs</a>
+    </nav>
+
+    <h1 class="page-heading">Edit Expense</h1>
+
+    
+    <form action="/expense-entry" method= "POST" class="expense-form">
+        <div class="amount">
+            <label for="amount">$</label>
+            <input type="number" id="price" name="price" placeholder="0.0" step="0.01" value="<%= log.price %>" required>
+        </div>
+
+        <div class="category">
+            <select id="category" name="category" required>
+                <option value="">Category</option>
+                <option value="income">Income</option>
+                <option value="housing">Housing</option>
+                <option value="transport">Transport</option>
+                <option value="food">Food</option>
+                <option value="entertainment">Entertainment</option>
+            </select>
+        </div>
+        
+        <div class="date">
+            <label for="date">Date</label>
+            <input type="date" name="date" value="<%= log.date %>"> 
+        </div>
+        
+        <div class="description">
+            <label for="description">Description (optional)</label>
+            <textarea id="description" name="description" rows="1" value="<%= log.description  %>"></textarea>
+        </div>
+        
+        <div class="submit">
+            <button type="submit">Add Expense</button>
+        </div>
+    </form>
+</body>
+</html>
