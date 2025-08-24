@@ -35,7 +35,7 @@
                 <span class="transaction-value"><%= transaction.description %></span>
                 <span class="transaction-value"><%= transaction.price %></span>
                 <a href="/log/<%= transaction._id %>"><span class="edit-button">Edit</span></a>
-                <a href="/log/<%= transaction._id  %>?_method=DELETE" method="POST"><span class="delete-button">Delete</span></a>
+                <a href="/log/delete/<%= transaction._id  %>?_method=DELETE" method="POST"><span class="delete-button">Delete</span></a>
             </div>
         <% } %>
     </section>

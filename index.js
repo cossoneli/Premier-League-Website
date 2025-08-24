@@ -43,7 +43,9 @@ app.get('/balance', async (req, res) => {
     const foodTransactions = await Transaction.find({category: "food"});
     const entertainmentTransactions = await Transaction.find({category: "entertainment"});
 
-    const month = incomeTransactions[0].findMonth(); // Need a method to change month
+    const transactions = await Transaction.find({});
+
+    const month = transactions[0].findMonth(); // Need a method to change month
 
     res.render('balance', { incomeTransactions, housingTransactions, transportationTransactions, foodTransactions, entertainmentTransactions, month });
 })
@@ -77,6 +79,13 @@ app.put('/log/:id', async (req, res) => {
     await Transaction.findByIdAndUpdate(id, { ...req.body }, { new: true});
     res.redirect("/log");
 })
+
+app.get('/log/delete/:id', async (req, res) => {
+    const { id } = req.params;
+    await Transaction.findByIdAndDelete(id);
+    res.redirect('/log');
+});
+
 
 app.delete('/log/delete/:id', async (req, res) => {
     const { id } = req.params;
