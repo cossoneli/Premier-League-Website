@@ -1,10 +1,12 @@
 :root {
     --text-color: #F7EBE8;
-    --background-color: #383D3B;
+    --background-color: rgb(32, 32, 32);
+    --panel-color:#383D3B;
     --negative-color: #EC0B43;
     --positive-color: #D6FFB7;
     --accent-color: #779FA1;
 }
+
 
 a {
     text-decoration: none;
@@ -21,15 +23,12 @@ body {
 
 .navbar {
     display: flex;
+    background-color: var(--panel-color);
     width: 25%;
     height: 30px;
     margin: 0px auto;
     justify-content: space-evenly;
     align-items: center;
-    border: 1px solid var(--text-color);
-    box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
-    -webkit-box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
-    -moz-box-shadow: 0px 15px 14px 0px rgba(0,0,0,0.75);
 }
 
 .page-heading {
@@ -40,11 +39,11 @@ body {
 .charts {
     display: flex;
     justify-content: center;
+    background-color: var(--panel-color);
     align-items: center;
     height: 40%;
     width: 90%;
     margin: 0px auto;
-    border-bottom: 1px solid var(--accent-color);
 }
 
 .data-headings {
@@ -62,10 +61,10 @@ body {
 
 .table {
     display: flex;
+    background-color: var(--panel-color);
     width: 90%;
     height: 80%;
     margin: 20px auto;
-    border: 1px solid var(--accent-color);
 }
 
 .table-row {
@@ -74,7 +73,7 @@ body {
     height: 5%;
     align-items: center;
     justify-content: space-around;
-    border-bottom: 1px solid var(--accent-color);
+    border-bottom: 1px solid var(--text-color);
 }
 
 .category {

@@ -32,7 +32,7 @@ app.use(methodOverride('_method'));
 
 app.get('/log', async (req, res) => {
     let transactions = await Transaction.find({});
-    transactions = await Transaction.sortByDate();
+    transactions = await Transaction.sortBy('price', -1);
     res.render('log', { transactions });
 })
 

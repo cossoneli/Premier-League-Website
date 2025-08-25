@@ -1,5 +1,9 @@
 
+// -------------------------------------SELECTORS-------------------------------------\
+
 const date = document.querySelectorAll('.date');
+
+const allTableHeadings = document.querySelectorAll('.table-heading');
 
 
 date.forEach(element => {
@@ -9,6 +13,17 @@ date.forEach(element => {
         element.textContent = "";
     }
 });
+
+// When table heading is clicked, sort by that table heading  ----> need access to Transactions db...
+
+allTableHeadings.forEach(element => {
+    element.addEventListener('click', () => { 
+        console.log(transactionsData);
+    });
+});
+
+
+// -------------------------------------FUNCTIONS-------------------------------------\
 
 function formatDate(text) {
     const date = new Date(text);
