@@ -38,6 +38,7 @@ body {
     align-items: center;
 }
 
+
 .table-heading {
     cursor: pointer;
 }
@@ -65,7 +66,7 @@ body {
     border-bottom: 1px solid var(--text-color);
 }
 
-.transaction-row:first-of-type {
+.headings {
     border-bottom: 4px solid var(--text-color);
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
@@ -98,4 +99,10 @@ body {
     border-bottom: 2px solid var(--negative-color);
     border-radius: 3px;
     cursor: pointer;
+}
+
+/* Removes template from screen */
+
+.row-template {
+    display: none;
 }

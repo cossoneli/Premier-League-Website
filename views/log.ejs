@@ -13,13 +13,14 @@
         <a href="/expense-entry">Entry</a>
         <a href="/balance">Balances</a>
         <a href="/log">Logs</a>
+        <a href="/">Goals</a>
     </nav>
 
 
     <h1 class="page-heading">All Transactions</h1>
 
     <section class="transactions-table">
-        <div class="transaction-row">
+        <div class="transaction-row headings">
             <span class="transaction-value table-heading">Date</span>
             <span class="transaction-value table-heading">Category</span>
             <span class="transaction-value table-heading">Description</span>
@@ -28,7 +29,20 @@
             <span class="remove-this-button">Delete</span>
         </div>
 
-        <% for (let transaction of transactions) { %>
+        <section class="table-body">
+            <div class="transaction-row row-template">
+                <span class="transaction-value date"></span>
+                <span class="transaction-value category"></span>
+                <span class="transaction-value description"></span>
+                <span class="transaction-value price"></span>
+                <a class="edit-anchor" href="/log/"><span class="edit-button">Edit</span></a>
+                <a class="delete-anchor" href="/log/delete/" method="POST"><span class="delete-button">Delete</span></a>
+            </div>
+        </section>
+
+        
+
+        <!-- <% for (let transaction of transactions) { %>
             <div class="transaction-row">
                 <span class="transaction-value date"><%= transaction.date %></span>
                 <span class="transaction-value"><%= transaction.category  %></span>
@@ -37,7 +51,7 @@
                 <a href="/log/<%= transaction._id %>"><span class="edit-button">Edit</span></a>
                 <a href="/log/delete/<%= transaction._id  %>?_method=DELETE" method="POST"><span class="delete-button">Delete</span></a>
             </div>
-        <% } %>
+        <% } %> -->
     </section>
     
     <script src="/log.js"></script>

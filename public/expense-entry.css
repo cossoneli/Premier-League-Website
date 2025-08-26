@@ -21,6 +21,10 @@ body {
     color: var(--text-color);
 }
 
+label {
+    margin-right: 5px;
+}
+
 .navbar {
     display: flex;
     background-color: var(--panel-color);

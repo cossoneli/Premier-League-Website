@@ -30,9 +30,16 @@ app.use(methodOverride('_method'));
 // -----------------------------------------------------------HTTP REQUESTS--------------------------------------------------------
 
 
+// API ROUTE 
+
+app.get("/api/transactions", async (req, res) => {
+    const transactions = await Transaction.find({}).lean();  // .lean() ---> plain js objects, read only
+    transactions.forEach(t => t.price = parseFloat(t.price.toString()));
+    res.json(transactions);
+})
+
 app.get('/log', async (req, res) => {
     let transactions = await Transaction.find({});
-    transactions = await Transaction.sortBy('price', -1);
     res.render('log', { transactions });
 })
 

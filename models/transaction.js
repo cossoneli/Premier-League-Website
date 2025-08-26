@@ -16,10 +16,6 @@ const transactionSchema = new mongoose.Schema({
     }
 });
 
-transactionSchema.statics.sortBy = function(category, asc) {
-    return this.find().sort({ [category]: asc });
-}
-
 transactionSchema.methods.setSpendingNegative = function() {
     this.price = -this.price;
 }
